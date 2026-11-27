@@ -1,56 +1,106 @@
-# Welcome to your Expo app 👋
+# Лабораторна робота №5
+## Розробка файлового менеджера на React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Мета роботи
 
-## Get started
+Ознайомитися з роботою файлової системи в React Native, навчитися створювати, переглядати, редагувати та видаляти файли й папки, а також реалізувати навігацію між екранами за допомогою Expo Router.
 
-1. Install dependencies
+### Опис проєкту
 
-   ```bash
-   npm install
-   ```
+У межах лабораторної роботи розроблено мобільний застосунок «Файловий менеджер».
 
-2. Start the app
+Застосунок дозволяє переглядати інформацію про пам'ять пристрою, працювати з папками та текстовими файлами, створювати нові об'єкти, відкривати й редагувати TXT-файли, а також видаляти непотрібні файли та папки.
 
-   ```bash
-   npx expo start
-   ```
+### Використані технології
 
-In the output, you'll find options to open the app in a
+- React Native
+- TypeScript
+- Expo
+- Expo Router
+- Expo File System
+- React Native Safe Area Context
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Реалізований функціонал
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Відображення загального обсягу пам'яті.
+- Відображення вільного та зайнятого місця.
+- Перегляд вмісту файлової системи.
+- Перехід між вкладеними папками.
+- Створення нових папок.
+- Створення текстових файлів формату `.txt`.
+- Відкриття та читання текстових файлів.
+- Редагування та збереження вмісту файлів.
+- Видалення файлів і папок із підтвердженням.
+- Відображення назви, типу, розміру та дати зміни файлу.
+- Навігація між екранами за допомогою Expo Router.
 
-## Get a fresh project
+### Структура проєкту
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+lab5/
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx
+│   │   ├── browser.tsx
+│   │   └── editor.tsx
+│   │
+│   ├── components/
+│   │   ├── CreateFolderModal.tsx
+│   │   └── CreateFileModal.tsx
+│   │
+│   └── services/
+│       └── fileSystem.ts
+│
+├── assets/
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### Запуск проєкту
 
-### Other setup steps
+1. Встановити Node.js.
+2. Відкрити папку проєкту в Visual Studio Code.
+3. Встановити залежності:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install
+```
 
-## Learn more
+4. Запустити Expo:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+5. Відкрити застосунок на Android-пристрої за допомогою Expo Go або запустити через емулятор Android Studio.
 
-## Join the community
+### Скріншоти роботи
 
-Join our community of developers creating universal apps.
+### 1. Головний екран
+![Головний екран](screenshots/home.png)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 2. Файловий менеджер
+![Файловий менеджер](screenshots/browser.png)
+
+### 3. Створення папки
+![Створення папки](screenshots/create-folder.png)
+
+### 4. Створення текстового файлу
+![Створення файлу](screenshots/create-file.png)
+
+### 5. Редактор текстового файлу
+![Редактор](screenshots/editor.png)
+
+### 6. Видалення файлу
+![Видалення](screenshots/delete.png)
+
+### Висновок
+
+Під час виконання лабораторної роботи було розроблено мобільний файловий менеджер на базі React Native та Expo. Було отримано практичні навички роботи з файловою системою за допомогою Expo File System, реалізовано створення, перегляд, редагування та видалення файлів і папок. Також було використано Expo Router для навігації між екранами застосунку.
+
+У результаті виконання роботи закріплено знання з розробки мобільних застосунків та роботи з файловою системою пристрою.
+
+### Контрольні запитання
+
+Відповіді на контрольні запитання необхідно додати відповідно до методичних матеріалів лабораторної роботи №5.
