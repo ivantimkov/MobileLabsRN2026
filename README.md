@@ -1,56 +1,174 @@
-# Welcome to your Expo app 👋
+# Лабораторна робота №4
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Тема
 
-## Get started
+**Опрацювання жестів користувача та реалізація інтерактивної взаємодії у React Native.**
 
-1. Install dependencies
+## Мета роботи
 
-   ```bash
-   npm install
-   ```
+Засвоїти методи розпізнавання та опрацювання користувацьких жестів у середовищі React Native, реалізувати сценарії жестової взаємодії та їх пріоритезацію в мобільному застосунку.
 
-2. Start the app
+## Опис проєкту
 
-   ```bash
-   npx expo start
-   ```
+У межах лабораторної роботи було розроблено мобільний застосунок **Clicker** з використанням React Native та Expo.
 
-In the output, you'll find options to open the app in a
+Застосунок дозволяє взаємодіяти з інтерактивним об'єктом за допомогою різних жестів. За виконання дій користувач отримує очки та поступово виконує поставлені завдання.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Застосунок складається з трьох основних екранів:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Головний екран** — містить лічильник очок, рівень гравця, індикатор прогресу, статистику та інтерактивний об'єкт.
+- **Завдання** — відображає перелік завдань і поточний стан їх виконання.
+- **Налаштування** — містить загальну інформацію про застосунок і можливість скидання прогресу.
 
-## Get a fresh project
+## Реалізовані можливості
 
-When you're ready, run:
+На головному екрані реалізовано такі жести:
 
-```bash
-npm run reset-project
+| Жест | Результат |
+|---|---|
+| Одинарний тап | +1 очко |
+| Подвійний тап | +2 очки |
+| Утримання протягом 3 секунд | +5 очок |
+| Перетягування об'єкта | Переміщення об'єкта по екрану |
+| Свайп вправо | Випадковий бонус від 1 до 5 очок |
+| Свайп вліво | Випадковий бонус від 1 до 5 очок |
+| Масштабування двома пальцями | +3 очки |
+
+Також реалізовано кнопку повернення об'єкта до початкового положення та розміру.
+
+На сторінці завдань реалізовано 8 завдань:
+1. Зробити 10 одинарних кліків.
+2. Зробити 5 подвійних тапів.
+3. Утримувати об'єкт 3 секунди.
+4. Перетягнути об'єкт.
+5. Зробити свайп вправо та вліво.
+6. Змінити розмір об'єкта.
+7. Набрати 100 очок.
+8. Виконати комбінацію подвійного тапу та свайпу.
+
+Статус завдань автоматично оновлюється відповідно до дій користувача.
+
+Прогрес користувача зберігається локально за допомогою AsyncStorage та відновлюється після повторного запуску застосунку.
+
+## Використані технології та бібліотеки
+
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- react-native-gesture-handler
+- @react-native-async-storage/async-storage
+- React Context API
+- StyleSheet
+- Flexbox
+- ScrollView
+- Animated
+- Pressable
+
+## Структура проєкту
+
+```text
+lab4/
+├── app/
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   ├── tasks.tsx
+│   └── settings.tsx
+├── context/
+│   └── ClickerContext.tsx
+├── assets/
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Інструкція із запуску
 
-### Other setup steps
+### 1. Встановлення залежностей
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Відкрити термінал у папці проєкту та виконати:
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 2. Встановлення необхідних бібліотек
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo install react-native-gesture-handler
+npx expo install @react-native-async-storage/async-storage
+```
 
-## Join the community
+### 3. Запуск застосунку
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Для запуску з очищенням кешу:
+
+```bash
+npx expo start --clear
+```
+
+Після запуску необхідно відсканувати QR-код за допомогою смартфона через Expo Go.
+
+## Скріншоти роботи застосунку
+
+Додати власні скриншоти після запуску застосунку.
+
+### Головний екран
+
+![Головний екран](screenshots/home.png)
+
+### Сторінка завдань
+
+![Сторінка завдань](screenshots/tasks.png)
+
+### Сторінка налаштувань
+
+![Сторінка налаштувань](screenshots/settings.png)
+
+### Приклад виконаних завдань
+
+![Виконані завдання](screenshots/completed-tasks.png)
+
+## Контрольні запитання
+
+### 1. Які основні типи жестів надає бібліотека react-native-gesture-handler та для яких сценаріїв взаємодії вони призначені?
+
+Бібліотека react-native-gesture-handler підтримує різні типи жестів:
+
+- **Tap** — коротке натискання на елемент.
+- **Long Press** — тривале утримання пальця.
+- **Pan** — переміщення пальця по екрану та перетягування об'єктів.
+- **Fling** — швидкий рух пальцем у певному напрямку.
+- **Pinch** — масштабування за допомогою двох пальців.
+- **Rotation** — обертання об'єкта двома пальцями.
+
+Ці жести дозволяють створювати інтерактивні мобільні інтерфейси.
+
+### 2. У чому відмінність між обробкою переміщення об'єкта за допомогою PanGestureHandler та швидкого зсуву через FlingGestureHandler?
+
+Pan використовується для безперервного переміщення об'єкта під час руху пальця по екрану.
+
+Fling призначений для розпізнавання швидкого свайпу в певному напрямку. Він визначає сам факт швидкого руху, а не забезпечує постійне переміщення об'єкта.
+
+### 3. Навіщо у корені застосунку необхідно обгортати компоненти в GestureHandlerRootView?
+
+GestureHandlerRootView необхідний для правильної роботи системи розпізнавання жестів. Він забезпечує обробку жестів компонентами бібліотеки в межах застосунку.
+
+### 4. Яким чином можна реалізувати одночасне або послідовне спрацьовування кількох жестів на одному елементі?
+
+Для цього бібліотека надає спеціальні методи композиції жестів:
+
+- **Gesture.Simultaneous()** — дозволяє декільком жестам працювати одночасно.
+- **Gesture.Exclusive()** — задає пріоритетність жестів, коли спрацьовує один із них.
+- **Gesture.Race()** — дозволяє жесту, який першим завершився успішно, отримати пріоритет.
+
+У розробленому застосунку використано Gesture.Simultaneous() для поєднання жестів перетягування, свайпу, масштабування та натискання, а Gesture.Exclusive() — для розмежування одинарного тапу, подвійного тапу й утримання.
+
+## Висновок
+
+Під час виконання лабораторної роботи було розроблено мобільний застосунок Clicker на основі React Native та Expo. Було реалізовано обробку основних користувацьких жестів, взаємодію з інтерактивним об'єктом, систему завдань, підрахунок очок та збереження прогресу.
+
+У результаті роботи було отримано практичні навички використання бібліотеки react-native-gesture-handler, роботи з Expo Router, React Context API та AsyncStorage. Поставлену мету лабораторної роботи досягнуто.
