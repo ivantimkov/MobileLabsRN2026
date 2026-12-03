@@ -1,56 +1,134 @@
-# Welcome to your Expo app 👋
+# Лабораторна робота №6
+## Хмарна інфраструктура мобільних застосунків: Firebase та Firestore
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Мета роботи
+Ознайомитися з концепцією «Backend as a Service» (BaaS), можливостями Firebase, навчитися підключати Firebase до мобільного застосунку та працювати з хмарною базою даних Cloud Firestore.
 
-## Get started
+### Використані технології
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- Firebase Authentication
+- Cloud Firestore
+- AsyncStorage
 
-1. Install dependencies
+### Реалізований функціонал
 
-   ```bash
-   npm install
-   ```
+У межах лабораторної роботи розроблено мобільний застосунок із системою авторизації та персональним профілем користувача.
 
-2. Start the app
+Реалізовано такі можливості:
 
-   ```bash
-   npx expo start
-   ```
+1. **Реєстрація користувача** — створення облікового запису за допомогою електронної пошти та пароля.
+2. **Авторизація** — вхід до облікового запису.
+3. **Вихід із системи** — завершення поточної сесії.
+4. **Профіль користувача** — заповнення та редагування імені, віку та міста.
+5. **Збереження даних** — зберігання інформації користувача у Cloud Firestore у колекції `users`.
+6. **Захист даних** — обмеження доступу до документів за допомогою Firebase Security Rules.
+7. **Відновлення пароля** — надсилання листа для скидання пароля на електронну пошту.
+8. **Видалення акаунта** — видалення облікового запису та відповідного документа Firestore із попереднім підтвердженням і повторною автентифікацією.
 
-In the output, you'll find options to open the app in a
+### Структура проєкту
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+lab6/
+├── src/
+│   ├── app/
+│   │   ├── (app)/
+│   │   │   └── profile.tsx
+│   │   ├── (auth)/
+│   │   │   ├── login.tsx
+│   │   │   └── register.tsx
+│   │   ├── _layout.tsx
+│   │   └── index.tsx
+│   ├── config/
+│   │   └── firebase.ts
+│   └── context/
+│       └── AuthContext.tsx
+├── assets/
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### Налаштування та запуск
 
-### Other setup steps
+Для запуску проєкту необхідно:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+1. Встановити Node.js.
+2. Відкрити папку проєкту в терміналі.
+3. Встановити залежності:
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+4. Налаштувати Firebase:
+   - створити проєкт у Firebase Console;
+   - увімкнути спосіб входу Email/Password;
+   - створити базу даних Cloud Firestore;
+   - додати конфігурацію Firebase у файл `src/config/firebase.ts`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+5. Запустити застосунок:
 
-## Join the community
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+### Firestore Security Rules
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Для захисту персональних даних користувачів використовуються такі правила:
+
+```javascript
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, create, update, delete: if request.auth != null
+        && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+Це дозволяє авторизованому користувачу працювати лише з власним документом у колекції `users`.
+
+### Скріншоти роботи застосунку
+
+#### 1. Екран авторизації
+![Екран авторизації](screenshots/login.png)
+
+#### 2. Екран реєстрації
+![Екран реєстрації](screenshots/register.png)
+
+#### 3. Профіль користувача
+![Профіль користувача](screenshots/profile.png)
+
+#### 4. Збереження даних у Firestore
+![Дані у Firestore](screenshots/firestore.png)
+
+#### 5. Відновлення пароля
+![Відновлення пароля](screenshots/password-reset.png)
+
+#### 6. Підтвердження видалення акаунта
+![Видалення акаунта](screenshots/delete-account.png)
+
+### Контрольні запитання
+
+**1. Якими методами Firebase Authentication реєструють користувача, виконують вхід, вихід і скидання пароля? Як застосунок дізнається про зміну стану авторизації?**
+
+Для реєстрації використовується `createUserWithEmailAndPassword()`, для входу — `signInWithEmailAndPassword()`, для виходу — `signOut()`, для скидання пароля — `sendPasswordResetEmail()`. Зміни стану авторизації відстежуються за допомогою `onAuthStateChanged()`.
+
+**2. Як у Cloud Firestore організовано дані та якими методами створюють, читають, оновлюють і видаляють документ?**
+
+У Firestore дані організовані у вигляді колекцій, які містять документи. Документи складаються з полів із відповідними значеннями. Для створення та запису використовують `setDoc()`, для читання — `getDoc()`, для оновлення — `updateDoc()`, для видалення — `deleteDoc()`.
+
+**3. Як написати правило Firestore Security Rules, щоб користувач міг читати й змінювати лише свій документ users/{uid}? Чому перевірки лише в клієнтському коді недостатньо?**
+
+Для цього перевіряють, чи користувач авторизований (`request.auth != null`) і чи збігається його UID з ID документа (`request.auth.uid == userId`). Перевірки лише на клієнті недостатньо, оскільки клієнтський код можна змінити або обійти. Firestore Security Rules забезпечують перевірку доступу безпосередньо на стороні сервера.
+
+### Висновок
+
+Під час виконання лабораторної роботи було розроблено мобільний застосунок із використанням Firebase Authentication та Cloud Firestore. Реалізовано реєстрацію, авторизацію, вихід із системи, редагування профілю, збереження персональних даних, відновлення пароля та видалення облікового запису. Також налаштовано правила безпеки Firestore та збереження стану авторизації за допомогою AsyncStorage.
+
+У результаті роботи отримано практичні навички використання хмарної інфраструктури Firebase для розробки мобільних застосунків.
